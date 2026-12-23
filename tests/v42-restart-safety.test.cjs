@@ -1,0 +1,12 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {TaskQueue}=require('../lib/task-queue.cjs');
+test('shutdown during AI preserves checkpoints but never auto-resubmits on restart',async t=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'lumi-v42-restart-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));let started;const ready=new Promise(r=>started=r);
+ const adapters={metadata:async()=>({title:'AI 关闭恢复验证'}),download:async task=>{const file=path.join(task.workDir,'audio.mp3');fs.writeFileSync(file,'media');return{mediaPath:file};},transcribe:async task=>{const file=path.join(task.outputDir,'original.md');fs.writeFileSync(file,'transcript');return{originalPath:file};},ai:async(task,ctx)=>{started();await new Promise((r,j)=>ctx.signal.addEventListener('abort',()=>j(Error('aborted')),{once:true}));},close:async()=>{}};
+ const queue=new TaskQueue({rootDir:root,stateDir:path.join(root,'state'),adapters});queue.enqueue([{input:'https://example.test/source',kind:'url',type:'download-transcribe-ai'}]);await ready;await queue.close();assert.equal(queue.tasks[0].status,'failed');assert.deepEqual(queue.tasks[0].completedStages,['metadata','download','transcribe']);
+ let aiCalls=0;const reloaded=new TaskQueue({rootDir:root,stateDir:path.join(root,'state'),adapters:{...adapters,ai:async()=>{aiCalls++;return{};}}});await new Promise(r=>setImmediate(r));assert.equal(aiCalls,0);assert.equal(reloaded.tasks[0].status,'failed');await reloaded.close();
+});
+test('unclean crash state at AI is not automatically replayed',async t=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'lumi-v42-crash-'));t.after(()=>fs.rmSync(root,{recursive:true,force:true}));const original=path.join(root,'original.md'),media=path.join(root,'audio.mp3');fs.writeFileSync(original,'transcript');fs.writeFileSync(media,'media');
+ fs.writeFileSync(path.join(root,'queue.json'),JSON.stringify({version:2,tasks:[{id:'crash',kind:'url',type:'download-transcribe-ai',input:'https://example.test/a',status:'running',stageKey:'ai',completedStages:['metadata','download','transcribe'],artifacts:{mediaPath:media,originalPath:original},outputs:[original],logs:[],config:{}}]}));let calls=0;const q=new TaskQueue({rootDir:root,stateDir:root,adapters:{ai:async()=>{calls++;return{};},close:async()=>{}}});await new Promise(r=>setImmediate(r));assert.equal(q.tasks[0].status,'failed');assert.equal(calls,0);await q.close();
+});

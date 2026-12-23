@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const host=fs.readFileSync(path.join(__dirname,'../host/Program.cs'),'utf8');
+test('Gemini login releases owned idle background profiles before opening a login window',()=>{const start=host.indexOf('if ((channel == "open:qianwen-login"');const end=host.indexOf('if (QueueBridge.Handles(channel))',start);const guard=host.slice(start,end);assert.match(guard,/open:gemini-login/);assert.match(guard,/queue:release-browsers/);});
+test('Gemini login explicitly requests a new visible browser window',()=>{const start=host.indexOf('private void OpenGeminiLogin()');const end=host.indexOf('private void OpenDeepSeekLogin()',start);const code=host.slice(start,end);assert.match(code,/--new-window/);assert.ok(!code.includes('--headless'));});

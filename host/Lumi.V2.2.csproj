@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net8.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><AssemblyName>lumi助手_V2.2</AssemblyName>
+    <Version>2.2.0</Version><FileVersion>2.2.0.0</FileVersion><Product>Lumi 助手 V2.2</Product>
+    <ApplicationIcon>..\assets\lumi-icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Web.WebView2.Core"><HintPath>..\Microsoft.Web.WebView2.Core.dll</HintPath></Reference>
+    <Reference Include="Microsoft.Web.WebView2.WinForms"><HintPath>..\Microsoft.Web.WebView2.WinForms.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

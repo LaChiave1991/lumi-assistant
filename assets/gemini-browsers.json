@@ -1,0 +1,20 @@
+{
+  "chrome": {
+    "label": "Chrome",
+    "profileName": "gemini-aistudio-profile",
+    "candidates": [
+      "%ProgramFiles%\\Google\\Chrome\\Application\\chrome.exe",
+      "%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe",
+      "%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe"
+    ]
+  },
+  "edge-dev": {
+    "label": "Edge Dev",
+    "profileName": "gemini-aistudio-edge-dev-profile",
+    "candidates": [
+      "%ProgramFiles(x86)%\\Microsoft\\Edge Dev\\Application\\msedge.exe",
+      "%ProgramFiles%\\Microsoft\\Edge Dev\\Application\\msedge.exe",
+      "%LOCALAPPDATA%\\Microsoft\\Edge Dev\\Application\\msedge.exe"
+    ]
+  }
+}

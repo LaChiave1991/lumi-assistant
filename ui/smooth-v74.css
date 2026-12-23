@@ -1,0 +1,383 @@
+/* V7.4 Global Smoothness, Micro-Interactions & Refined Motion Layer */
+:root {
+  --lumi-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lumi-spring: cubic-bezier(0.34, 1.28, 0.64, 1);
+  --lumi-gold: #9a742e;
+  --lumi-gold-soft: #faf5e8;
+  --lumi-gold-border: #e4d3a7;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Custom sleek scrollbars across WebView2 */
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.24);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: background-color 0.18s ease;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+  border: 1px solid transparent;
+  background-clip: content-box;
+}
+
+/* Silky panel transitions */
+.panel.visible {
+  animation: lumiPanelEnter 200ms var(--lumi-ease) both;
+}
+[role="tabpanel"]:not([hidden]),
+.settings-group:not([hidden]) {
+  animation: lumiTabFade 170ms var(--lumi-ease) both;
+}
+
+/* Tactile controls & micro-feedback */
+.nav-list .nav,
+.sidebar > #openOutput,
+.sidebar > #hideToTrayBtn,
+.button,
+.source-tabs button,
+.settings-tab,
+.monitor-status-tab,
+.monitor-platform-pill,
+.discover-cat-pill,
+.music-viz-tab {
+  transition:
+    background-color 150ms var(--lumi-ease),
+    border-color 150ms var(--lumi-ease),
+    color 150ms var(--lumi-ease),
+    box-shadow 170ms var(--lumi-ease),
+    transform 120ms var(--lumi-ease),
+    opacity 150ms ease;
+}
+
+.button:active:not(:disabled),
+.nav-list .nav:active,
+.source-tabs button:active,
+.settings-tab:active,
+.monitor-status-tab:active,
+.monitor-platform-pill:active,
+.discover-cat-pill:active {
+  transform: scale(0.975);
+}
+
+.nav-list .nav {
+  position: relative;
+}
+.nav-list .nav.active {
+  box-shadow: inset 3px 0 0 var(--lumi-gold), 0 1px 2px rgba(15, 23, 42, 0.04);
+  font-weight: 600;
+}
+.sidebar > #hideToTrayBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 9px 10px;
+  min-height: 34px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #656565;
+  text-align: left;
+  margin-top: auto;
+}
+.sidebar > #hideToTrayBtn:hover {
+  background: #ededee;
+  color: #252525;
+}
+.sidebar > #hideToTrayBtn + #openOutput {
+  margin-top: 2px;
+}
+
+/* V7.5 Beginner 4-Step Onboarding Wizard */
+.onboarding-dialog {
+  width: min(680px, calc(100vw - 40px));
+  max-width: 680px;
+  padding: 22px 24px 18px;
+  background: #ffffff;
+  color: #16202b;
+}
+.onboarding-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.onboarding-head h3 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.onboarding-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  background: #f3f4f6;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.onboarding-step-pill {
+  border: 0;
+  background: transparent;
+  padding: 7px 6px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+}
+.onboarding-step-pill.active {
+  background: #ffffff;
+  color: #111827;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+.onboarding-step-pill.is-done {
+  color: #15803d;
+}
+.onboarding-body {
+  min-height: 250px;
+}
+.onboarding-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: lumiTabFade 170ms var(--lumi-ease) both;
+}
+.onboarding-pane[hidden] {
+  display: none;
+}
+.onboarding-pane h4 {
+  margin: 0;
+  font-size: 15px;
+}
+.onboarding-health-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.onboarding-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.onboarding-provider-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.onboarding-provider-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 5px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #fafafa;
+  cursor: pointer;
+}
+.onboarding-provider-card strong {
+  font-size: 12.5px;
+  color: #111827;
+}
+.onboarding-provider-card span {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #64748b;
+}
+.onboarding-provider-card:hover {
+  border-color: #cbd5e1;
+  background: #ffffff;
+}
+.onboarding-provider-card.selected {
+  border-color: #9a742e;
+  background: #fdfaf2;
+  box-shadow: 0 0 0 2px rgba(154, 116, 46, 0.14);
+}
+.onboarding-provider-detail {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+}
+.onboarding-provider-detail[hidden] {
+  display: none;
+}
+.onboarding-checklist {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #334155;
+}
+.onboarding-switches {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fdfaf2;
+  border: 1px solid #ece0c2;
+}
+.onboarding-finish-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+.onboarding-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #eceef2;
+  padding-top: 14px;
+  margin-top: 16px;
+}
+.onboarding-step-indicator {
+  font-size: 12px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .onboarding-health-list,
+  .onboarding-provider-grid,
+  .onboarding-finish-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Input focus glide */
+input,
+textarea,
+select {
+  transition:
+    border-color 160ms var(--lumi-ease),
+    box-shadow 180ms var(--lumi-ease),
+    background-color 160ms ease;
+}
+
+/* Cards subtle hover elevation */
+.history-card,
+.task-card,
+.discover-creator-card {
+  transition:
+    border-color 160ms var(--lumi-ease),
+    background-color 160ms var(--lumi-ease),
+    box-shadow 180ms var(--lumi-ease),
+    transform 160ms var(--lumi-ease);
+}
+.history-card:hover {
+  border-color: #d4d4d8;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+/* Dialog smooth modal entrance & frosted backdrop */
+dialog {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.2);
+}
+dialog[open] {
+  animation: lumiDialogIn 190ms var(--lumi-ease) both;
+}
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.34);
+  backdrop-filter: blur(4px);
+  animation: lumiBackdropIn 180ms ease both;
+}
+
+/* Status dot gentle pulse when active */
+#statusDot {
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+#statusDot.running {
+  background: #b78d43;
+  box-shadow: 0 0 0 0 rgba(183, 141, 67, 0.45);
+  animation: lumiDotPulse 1.8s ease-out infinite;
+}
+
+/* Toast silky rise */
+.settings-toast {
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+  animation: lumiToastPop 220ms var(--lumi-spring) both;
+}
+
+/* Collapsible drawers smooth reveal */
+.monitor-settings-drawer:not([hidden]),
+.monitor-discover-drawer:not([hidden]),
+.music-drawer-card:not([hidden]),
+.music-foobar-card:not([hidden]) {
+  animation: lumiDrawerReveal 200ms var(--lumi-ease) both;
+  transform-origin: top center;
+}
+
+@keyframes lumiPanelEnter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes lumiTabFade {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes lumiDrawerReveal {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes lumiDialogIn {
+  from { opacity: 0; transform: scale(0.96) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes lumiBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes lumiToastPop {
+  from { opacity: 0; transform: translate(-50%, 10px) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+@keyframes lumiDotPulse {
+  0% { box-shadow: 0 0 0 0 rgba(183, 141, 67, 0.48); }
+  70% { box-shadow: 0 0 0 7px rgba(183, 141, 67, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(183, 141, 67, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .panel.visible,
+  [role="tabpanel"]:not([hidden]),
+  .settings-group:not([hidden]),
+  dialog[open],
+  dialog::backdrop,
+  #statusDot.running,
+  .settings-toast,
+  .monitor-settings-drawer:not([hidden]),
+  .monitor-discover-drawer:not([hidden]),
+  .music-drawer-card:not([hidden]),
+  .music-foobar-card:not([hidden]) {
+    animation: none !important;
+    transition: none !important;
+  }
+}

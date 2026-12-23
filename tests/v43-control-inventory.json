@@ -1,0 +1,452 @@
+{
+  "sourceVersion": "4.2",
+  "sourceSha256": "a91e960bd8af365a8d22fe82a272cee23aaf2b2d10f15e9fb048b4d5fc1593f5",
+  "controls": [
+    {
+      "tag": "button",
+      "id": null,
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "openOutput",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "runHealthCheck",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "textarea",
+      "id": "linkInput",
+      "type": null,
+      "label": "批量素材链接，每行一个",
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "select",
+      "id": "downloadMode",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "headlessLinks",
+      "type": "checkbox",
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "deepSeekHeadlessLinks",
+      "type": "checkbox",
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "downloadOnly",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "downloadAndTranscribe",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "downloadTranscribeAi",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "chooseFiles",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "headlessFiles",
+      "type": "checkbox",
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "deepSeekHeadlessFiles",
+      "type": "checkbox",
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "transcribeFiles",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "transcribeFilesAi",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "chooseMdFiles",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "deepSeekHeadlessMd",
+      "type": "checkbox",
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "summarizeMarkdown",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "copyDiagnostics",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "stopTask",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": null,
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "saveSettings",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "feishuEnabled",
+      "type": "checkbox",
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "feishuProgressIntervalSeconds",
+      "type": "number",
+      "label": null,
+      "min": "5",
+      "max": "2147483"
+    },
+    {
+      "tag": "button",
+      "id": "startFeishu",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "stopFeishu",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "outputDir",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "chooseOutput",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "downloadConcurrency",
+      "type": "number",
+      "label": null,
+      "min": "1",
+      "max": "4"
+    },
+    {
+      "tag": "input",
+      "id": "uploadWait",
+      "type": "number",
+      "label": null,
+      "min": "0",
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "exportWait",
+      "type": "number",
+      "label": null,
+      "min": "0",
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "headless",
+      "type": "checkbox",
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "deepSeekHeadless",
+      "type": "checkbox",
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "notifyOnComplete",
+      "type": "checkbox",
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "select",
+      "id": "aiProvider",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "select",
+      "id": "deepSeekThinkingMode",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "select",
+      "id": "geminiBrowser",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "apiAiConcurrency",
+      "type": "number",
+      "label": null,
+      "min": "1",
+      "max": "3"
+    },
+    {
+      "tag": "input",
+      "id": "aiApiBaseUrl",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "aiApiKey",
+      "type": "password",
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "input",
+      "id": "aiApiModel",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "resetAiPrompt",
+      "type": "button",
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "textarea",
+      "id": "aiSummaryPrompt",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "openLogin",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "openGeminiLogin",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "openDeepSeekLogin",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "markLoginDone",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "resetRuntime",
+      "type": "button",
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "runHealthCheckSettings",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "retryAiFromCurrent",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    },
+    {
+      "tag": "button",
+      "id": "retryExportFromCurrent",
+      "type": null,
+      "label": null,
+      "min": null,
+      "max": null
+    }
+  ],
+  "controlCount": 53,
+  "duplicateIds": [],
+  "requiredActions": [
+    "download",
+    "download-transcribe",
+    "download-transcribe-ai",
+    "transcribe-files",
+    "summarize-markdown",
+    "stop",
+    "retry-ai",
+    "retry-export",
+    "open-output",
+    "login-qianwen",
+    "login-deepseek",
+    "login-gemini",
+    "feishu-start",
+    "feishu-stop",
+    "save-settings",
+    "reset-runtime",
+    "health-check",
+    "export-logs"
+  ]
+}

@@ -1,0 +1,2 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+test('V4.4 provides sources, task filter, dirty status and accessible three-way leave dialog',()=>{const html=fs.readFileSync(path.join(__dirname,'../ui/index.html'),'utf8');for(const id of ['source-links','source-media','source-markdown','taskSearch','taskFilter','settingsDirty','leaveSettingsDialog','leaveSave','leaveKeep','leaveStay'])assert.match(html,new RegExp('id="'+id+'"'));assert.match(html,/interaction-ui.js/);});

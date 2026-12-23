@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+test('V3 desktop exposes Feishu controls and state events to its UI',()=>{assert.match(read('host/QueueBridge.cs'),/channel.StartsWith\("feishu:"/);for(const name of ['getFeishuStatus','startFeishu','stopFeishu','onFeishuState'])assert.ok(read('host/Program.cs').includes(name),name);assert.ok(read('ui/index.html').includes('id="feishuStatus"'));assert.ok(read('ui/renderer.js').includes('renderFeishuState'));});
+test('V3 desktop prevents duplicate listeners and declares the new version',()=>{assert.match(read('host/Program.cs'),/new Mutex/);assert.match(read('host/Program.cs'),/AppVersion = "V2\.2"/);assert.match(read('ui/renderer.js'),/APP_VERSION = '2\.2'/);});

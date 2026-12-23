@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>lumi助手 V2.2</title>
+<link href="../assets/lumi-icon.ico" rel="icon"/>
+<link href="styles.css" rel="stylesheet"/>
+<link href="interface-v43.css" rel="stylesheet"/><link href="interaction-v44.css" rel="stylesheet"/><link href="client-v45.css" rel="stylesheet"/><link href="compact-v46.css" rel="stylesheet"/><link href="task-actions.css" rel="stylesheet"/><link href="monitor-v53.css" rel="stylesheet"/><link href="music-v60.css" rel="stylesheet"/><link href="smooth-v74.css" rel="stylesheet"/><link href="v80.css" rel="stylesheet"/>
+</head>
+<body data-has-active="false">
+<div class="app">
+<aside class="sidebar">
+<div class="brand">
+<img alt="Lumi 暖金声波图标" class="mark" src="../assets/lumi-icon.png"/>
+<div>
+<h1>lumi助手 </h1>
+</div>
+</div>
+<nav aria-label="主导航" class="nav-list">
+<button class="nav active" data-target="create"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span>新建任务</span>
+</button>
+<button class="nav" data-target="tasks"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span>任务中心</span>
+</button>
+<button class="nav" data-target="monitor" id="navMonitor"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span>博主监控</span>
+</button>
+<button class="nav" data-target="music" id="navMusic"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span>音乐模式</span>
+</button>
+<button class="nav" data-target="archive" id="navArchive"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-13ZM8 8h8M8 12h8M8 16h5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span>知识归档</span>
+</button>
+<button class="nav" data-target="settings"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M4 7h16M4 17h16M9 4v6M15 14v6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span>设置</span>
+</button>
+</nav>
+<button class="button subtle full sidebar-tray-btn" id="hideToTrayBtn" title="隐藏窗口到右下角系统托盘，后台任务/监控/飞书继续稳定运行" type="button"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M5 17h14M12 5v9m0 0-3.5-3.5M12 14l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>后台托盘运行</span></button>
+<button class="button subtle full" id="openOutput"><svg aria-hidden="true" class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24"><path d="M3 7V5h6l2 2h10v12H3V7Z" stroke-linejoin="round"></path></svg><span>输出文件夹</span></button>
+<div class="app-version" id="appVersion">V2.2</div>
+</aside>
+<main class="workspace">
+<header class="topbar">
+<div>
+<h2 id="pageTitle">新建任务</h2>
+</div>
+<div class="status">
+<span id="statusDot"></span>
+<span id="statusText">空闲</span>
+</div>
+</header><p class="submission-status" hidden="" id="appNotice" role="alert"></p>
+<section class="progress-card">
+<div class="progress-copy">
+<span id="progressLabel">等待任务开始</span>
+<strong id="progressText">0%</strong>
+</div>
+<div class="progress-track">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+</section>
+<div class="content-grid">
+<div class="content-main">
+<section class="panel visible" id="create">
+<div aria-live="polite" class="submission-status error" hidden="" id="submissionRecovery" role="status"><p id="submissionRecoveryText">正在后台自动核对提交结果，无需手动确认。</p></div><div aria-label="素材来源" class="source-tabs" role="tablist"><button aria-controls="source-links" aria-selected="true" data-source="links" id="source-tab-links" role="tab" tabindex="0" type="button">链接</button><button aria-controls="source-media" aria-selected="false" data-source="media" id="source-tab-media" role="tab" tabindex="-1" type="button">音视频</button><button aria-controls="source-markdown" aria-selected="false" data-source="markdown" id="source-tab-markdown" role="tab" tabindex="-1" type="button">原文 MD</button></div><section aria-labelledby="source-tab-links" id="source-links" role="tabpanel"><div class="task-card primary-card">
+<textarea aria-label="批量素材链接，每行一个" id="linkInput" placeholder="粘贴视频或播客链接，每行一个"></textarea>
+<div class="platform-hint" hidden="" id="platformHint" role="status"></div>
+<p aria-live="polite" class="submission-status" hidden="" id="submissionStatus" role="status"></p>
+<div class="control-grid">
+<label class="field">
+<span>下载类型</span>
+<select id="downloadMode">
+<option value="audio">音频 MP3</option>
+<option value="video">视频文件</option>
+</select>
+</label>
+<label class="switch" title="全程离屏静默后台转写，不弹窗不抢焦点">
+<input class="headlessMirror" id="headlessLinks" type="checkbox"/>
+<span title="采用离屏真窗口后台运行，既不弹窗打扰又保持完整上传与导出稳定性">静默转写</span>
+</label>
+<label class="switch" title="全程离屏静默后台生成 AI 文章，不弹窗不抢焦点">
+<input class="deepSeekHeadlessMirror" id="deepSeekHeadlessLinks" type="checkbox"/>
+<span title="Gemini / DeepSeek 全程离屏后台运行，不弹出浏览器窗口">静默 AI</span>
+</label>
+</div>
+<div class="v80-template-strip">
+<label for="createPromptTemplate">AI 产出模板</label>
+<select id="createPromptTemplate"></select>
+<p class="v80-template-hint" id="createPromptTemplateHint">选择本次 AI 文章的生成风格（支持深度长文 / Vibe Learning 交互学习页 / 研报摘要 / 速览卡片）</p>
+</div>
+<label class="switch" id="videoAnalysisChoice" hidden=""><input id="videoAnalysisLinks" type="checkbox"/><span>跳过转写，直接 Gemini 视频分析</span></label>
+<div class="action-row">
+<button class="button secondary" id="downloadOnly">仅下载</button>
+<button class="button primary" id="downloadAndTranscribe">下载 → 转写</button>
+<button class="button accent" id="downloadTranscribeAi">下载 → 转写 → AI 文章</button>
+</div>
+<details class="inline-help" id="createHelp"><summary>使用说明</summary><p>支持 B 站、YouTube、小宇宙、fs.blog 播客。每行一个链接，可批量追加。</p><p class="workflow-caption">选择执行步骤：仅下载 / 下载 → 转写 / 下载 → 转写 → AI 文章</p></details></div></section>
+<section aria-labelledby="source-tab-media" hidden="" id="source-media" role="tabpanel"><div class="task-card">
+<button class="button secondary" id="chooseFiles">选择音视频文件</button>
+<div class="file-list" id="fileList">尚未选择文件</div>
+<div class="mini-options">
+<label class="switch">
+<input class="headlessMirror" id="headlessFiles" type="checkbox"/>
+<span title="全程离屏真窗口后台运行，不弹窗不抢焦点">静默转写</span>
+</label>
+<label class="switch">
+<input class="deepSeekHeadlessMirror" id="deepSeekHeadlessFiles" type="checkbox"/>
+<span title="Gemini / DeepSeek 全程离屏后台运行，不弹出浏览器窗口">静默 AI</span>
+</label>
+</div>
+<div class="action-row compact">
+<button class="button primary" id="transcribeFiles">开始转写</button>
+<button class="button accent" id="transcribeFilesAi">转写 → AI 文章</button>
+<button class="button secondary" id="analyzeVideoFiles">视频 → Gemini 分析</button>
+</div>
+<details class="inline-help"><summary>使用说明</summary><p>原文件只读；处理副本进入输出目录。</p><p class="workflow-caption">执行步骤：本地音视频 → 转写，可继续生成 AI 文章。</p></details></div></section><section aria-labelledby="source-tab-markdown" hidden="" id="source-markdown" role="tabpanel"><div class="task-card">
+<button class="button secondary" id="chooseMdFiles">选择 MD 文件</button>
+<div class="file-list" id="mdFileList">尚未选择 MD 文件</div>
+<label class="switch">
+<input class="deepSeekHeadlessMirror" id="deepSeekHeadlessMd" type="checkbox"/>
+<span title="Gemini：正常内核、最小化窗口">静默 AI 总结</span>
+</label>
+<button class="button primary full" id="summarizeMarkdown">生成 AI 文章</button>
+<details class="inline-help"><summary>使用说明</summary><p>跳过千问，直接调用 DeepSeek、Gemini 网页或通用 API 生成 HTML。</p><p class="workflow-caption">执行步骤：已有原文 → AI 文章，跳过下载和转写。</p></details></div></section></section>
+<section class="panel" id="tasks">
+<div aria-live="polite" class="queue-summary"><p id="taskCounts">共 0 个 · 运行 0 · 等待 0</p><strong id="outputCount">0 个文件已就绪</strong><button class="button primary small nav" data-target="create">新建任务</button></div>
+<div class="task-card empty-card" id="currentTaskCard">当前没有运行中的任务。</div>
+<div class="task-toolbar"><label class="field"><span>筛选状态</span><select id="taskFilter"><option value="all">全部任务</option><option value="active">进行中（含排队）</option><option value="success">已完成</option><option value="failed">失败</option></select></label><label class="field search-field"><span>搜索标题 / 作者 / 编号</span><input id="taskSearch" maxlength="240" placeholder="输入标题、作者或数字编号" type="search"/></label><div class="task-export-bar"><label class="check"><input id="selectAllTasks" type="checkbox"/><span>全选</span></label><span class="muted" id="selectedTaskCount">已选 0 个</span><button class="button secondary small" id="exportSelectedTasks" type="button">保存记录</button></div><p aria-live="polite" id="filterCount" role="status"></p></div><p aria-live="polite" class="submission-status" hidden="" id="taskSubmissionStatus" role="status"></p><div class="history-list" id="taskList"></div>
+<details class="task-card log-details">
+<summary>系统日志</summary>
+<div class="log" id="log"></div>
+</details>
+</section>
+<section class="panel" id="monitor">
+<div class="task-card monitor-top-bar" id="monitorControlCard">
+<div class="monitor-top-row">
+<div class="monitor-top-status">
+<strong class="monitor-top-title">博主监控</strong>
+<span class="muted" id="monitorStatus" role="status">等待监控初始化</span>
+</div>
+<div class="monitor-add-row">
+<input id="newMonitorUrl" placeholder="粘贴 B 站主页/视频/UID，或小宇宙播客/单集链接（回车智能识别添加）" spellcheck="false" type="text"/>
+<button class="button primary small" id="addMonitorCreator" type="button">添加博主</button>
+</div>
+<div class="monitor-top-actions">
+<button aria-expanded="false" class="button accent small" id="toggleMonitorDiscover" type="button">发现博主 ▾</button>
+<button class="button secondary small" id="checkMonitorNow" type="button">立即检查</button>
+<button aria-expanded="false" class="button subtle small" id="toggleMonitorSettings" type="button">监控设置 ▾</button>
+</div>
+</div>
+<div aria-hidden="true" class="monitor-check-progress" hidden="" id="monitorCheckProgress">
+<div class="monitor-check-progress-track">
+<div class="monitor-check-progress-fill" id="monitorCheckProgressFill"></div>
+</div>
+<span class="monitor-check-progress-text" id="monitorCheckProgressText">准备检查…</span>
+</div>
+<p class="monitor-error-banner" id="monitorError" role="alert"></p>
+<div class="monitor-discover-drawer" hidden="" id="monitorDiscoverDrawer">
+<div class="discover-header-row">
+<div aria-label="推荐平台筛选" class="discover-platform-tabs" id="discoverPlatformTabs" role="tablist">
+<button class="monitor-platform-pill active" data-discover-platform="all" type="button">全部平台</button>
+<button class="monitor-platform-pill" data-discover-platform="bilibili" type="button">B 站 UP 主</button>
+<button class="monitor-platform-pill" data-discover-platform="xiaoyuzhou" type="button">小宇宙播客</button>
+<button class="monitor-platform-pill" data-discover-platform="github" type="button">GitHub</button>
+<button class="monitor-platform-pill" data-discover-platform="x" type="button">X 动态</button>
+</div>
+<div class="discover-search-wrap">
+<input id="discoverCreatorSearch" placeholder="搜 B 站 UP 主或播客关键词（回车在线搜人）…" spellcheck="false" type="search"/>
+<button class="button secondary small" id="discoverSearchBtn" type="button">搜索</button>
+<button class="button subtle small" hidden="" id="discoverSearchClear" type="button">清空</button>
+</div>
+<div class="discover-header-actions">
+<button class="button secondary small" id="discoverAddCategoryBtn" type="button">一键监控本领域</button>
+<button class="button subtle small" id="closeMonitorDiscover" type="button">收起</button>
+</div>
+</div>
+<div aria-label="热门领域" class="discover-cat-bar" id="discoverCategoryBar" role="tablist"></div>
+<div class="discover-subtitle-row">
+<span id="discoverSubtitle">精选 B 站头部 UP 主与小宇宙高口碑播客，点击即可一键加入监控</span>
+<span id="discoverCountHint"></span>
+</div>
+<div class="discover-grid" id="discoverCreatorGrid"></div>
+</div>
+<div class="monitor-settings-drawer" hidden="" id="monitorSettingsDrawer">
+<div class="monitor-toolbar">
+<label class="switch"><input checked="" id="webMonitorEnabled" type="checkbox"/><span>启用定时监控</span></label>
+<div class="setting-row">
+<label for="webMonitorIntervalMinutes">检查间隔</label>
+<input id="webMonitorIntervalMinutes" max="1440" min="5" step="1" type="number" value="20"/>
+<span>分钟</span>
+</div>
+<div class="setting-row">
+<label for="webMonitorTaskType">更新后执行</label>
+<select id="webMonitorTaskType">
+<option value="download-transcribe-ai" selected="">下载 + 转写 + AI 总结 → 飞书</option>
+<option value="download-transcribe">仅下载 + 转写 → 飞书</option>
+</select>
+</div>
+<button class="button primary small" id="saveMonitorSettings" type="button">保存监控设置</button>
+</div>
+<p class="pipeline-note">默认只监控每位博主最近 20 条视频，按设定间隔（默认每 20 分钟）自动巡检；首次添加只建基线不自动下载，后续自动回溯最近 3 天内新发布视频（已转写过的自动跳过）并推送至绑定飞书。需查看更早视频可点击「加载更多」或「加载全部」。</p>
+</div>
+</div>
+<div class="monitor-workspace">
+<aside class="monitor-sidebar-col">
+<div class="monitor-sidebar-head">
+<span class="monitor-sidebar-title">已监控博主 <strong id="monitorCreatorCount">0</strong></span>
+<div aria-label="按平台筛选博主" class="monitor-sidebar-platform" id="monitorPlatformFilter" role="tablist">
+<button class="monitor-platform-pill active" data-creator-platform="all" type="button">全部</button>
+<button class="monitor-platform-pill" data-creator-platform="bilibili" type="button">B站</button>
+<button class="monitor-platform-pill" data-creator-platform="xiaoyuzhou" type="button">小宇宙</button>
+<button class="monitor-platform-pill" data-creator-platform="github" type="button">GitHub</button>
+<button class="monitor-platform-pill" data-creator-platform="x" type="button">X</button>
+</div>
+<input id="monitorCreatorSearch" placeholder="筛选博主…" type="search"/>
+</div>
+<div class="creator-list" id="monitorCreatorList"></div>
+</aside>
+<section class="monitor-main-col" id="monitorVideoPanel">
+<div class="monitor-video-head">
+<div class="monitor-video-head-info">
+<h4 id="monitorSelectedAuthor">请选择左侧博主</h4>
+<p class="muted" id="monitorVideoCount">点击左侧任意博主即可查看最新视频</p>
+</div>
+<div class="action-row">
+<span class="v80-monitor-tpl-bind"><select aria-label="绑定当前博主专属 AI 模板" id="monitorCreatorTemplateSelect" title="该博主监控自动产出文章时使用的专属 AI 提示词模板"></select></span>
+<button class="button secondary small" id="refreshCreatorVideos" type="button">刷新最新</button>
+<button class="button secondary small" id="loadMoreCreatorVideos" type="button">加载更多 (+20)</button>
+<button class="button secondary small" id="loadAllCreatorVideos" type="button">加载全部</button>
+<button class="button secondary small" hidden="" id="openCreatorMarkdown" type="button">打开合集 MD</button>
+<button class="button subtle small" id="openCreatorHome" type="button">打开主页</button>
+<button class="button subtle small" hidden="" id="closeCreatorVideos" type="button">收起</button>
+</div>
+</div>
+<div class="monitor-filter-bar">
+<div aria-label="按任务状态筛选" class="monitor-status-tabs" role="tablist">
+<button class="monitor-status-tab active" data-filter="all" type="button">全部</button>
+<button class="monitor-status-tab" data-filter="recent" type="button">近 3 天</button>
+<button class="monitor-status-tab" data-filter="todo" type="button">未完成</button>
+<button class="monitor-status-tab" data-filter="done" type="button">已完成</button>
+</div>
+<input id="monitorVideoSearch" placeholder="搜索视频标题、博主或 BV 号" type="search"/>
+</div>
+<div class="monitor-batch-bar">
+<label class="check"><input id="selectAllCreatorVideos" type="checkbox"/> 全选</label>
+<span class="muted" id="selectedVideoCount">已选 0 个</span>
+<select id="monitorDownloadMode">
+<option value="audio">音频 MP3</option>
+<option value="video">视频文件</option>
+</select>
+<button class="button secondary small" id="batchDownloadOnly" type="button">批量仅下载</button>
+<button class="button primary small" id="batchDownloadTranscribe" type="button">批量转写</button>
+<button class="button accent small" id="batchDownloadTranscribeAi" type="button">批量 AI 文章</button>
+<button class="button subtle small monitor-batch-clear" hidden="" id="clearSelectedCreatorVideos" type="button">取消已选</button>
+</div>
+<div class="monitor-video-list" id="monitorVideoList"></div>
+</section>
+</div>
+</section>
+<section class="panel" id="music">
+<div class="music-apple-shell">
+<aside class="music-sidebar">
+<div class="music-account-card">
+<div class="music-account-row">
+<span class="music-bili-auth-badge" id="biliAuthBadge">未登录 B 站</span>
+</div>
+<div class="music-account-actions">
+<button class="button secondary small" id="biliLoginBtn" type="button">扫码登录 B 站</button>
+<button class="button subtle small" hidden="" id="biliLogoutBtn" type="button">退出</button>
+</div>
+<div class="music-account-actions">
+<button class="button subtle small" id="neteaseAuthBtn" type="button">网易云 Cookie</button>
+</div>
+</div>
+<div class="music-nav-section">
+<div class="music-nav-label">资料库</div>
+<div class="music-playlist-bar" id="musicPlaylistBar">
+<div class="music-playlist-tabs" id="musicPlaylistTabs" role="tablist"></div>
+</div>
+<button class="button subtle small full music-new-pl-btn" id="createMusicPlaylistBtn" type="button">+ 新建歌单</button>
+</div>
+<div class="music-sidebar-footer">
+<button class="button subtle small full" id="openMusicDir" type="button">打开 LumiMusic 文件夹</button>
+<label class="switch music-del-file-switch"><input id="musicDeleteFileToggle" type="checkbox"/><span>彻底移除时删本地 FLAC</span></label>
+<p class="muted music-dir-caption" id="musicDirHint">保存目录：输出目录\LumiMusic</p>
+</div>
+</aside>
+<div class="music-stage">
+<header class="music-stage-header">
+<div class="music-stage-heading">
+<h3 id="musicStageTitle">全部歌曲</h3>
+<span class="muted" id="musicSummary">共 0 首 · 可播放 0 首</span>
+</div>
+<div class="music-stage-controls">
+<input id="musicSearch" placeholder="筛选当前曲目…" type="search"/>
+<button aria-expanded="false" class="button primary small" id="toggleMusicAddDrawer" type="button">+ 搜歌 / 链接</button>
+<button aria-expanded="false" class="button secondary small" id="toggleMusicWorkbench" type="button">音效 &amp; 频谱</button>
+</div>
+</header>
+<div class="task-card music-drawer-card" hidden="" id="musicAddDrawer">
+<div class="music-drawer-tabs" role="tablist">
+<button class="music-drawer-tab active" data-add-tab="search" type="button">站内搜歌 (B站 / 网易云)</button>
+<button class="music-drawer-tab" data-add-tab="links" type="button">粘贴链接 (B站 / 网易云 / 小宇宙)</button>
+<button class="button subtle small music-drawer-close" id="closeMusicAddDrawer" type="button">收起</button>
+</div>
+<div class="music-bili-search-card" id="musicBiliSearchCard">
+<div class="music-bili-search-row">
+<select aria-label="搜歌平台" id="musicSearchSource">
+<option value="bilibili">B 站</option>
+<option value="netease">网易云音乐</option>
+</select>
+<input id="musicBiliSearchInput" placeholder="输入歌名、歌手、OST 或专辑（回车搜索）" spellcheck="false" type="search"/>
+<select aria-label="搜歌排序" id="musicBiliSearchOrder">
+<option value="totalrank">综合排序</option>
+<option value="click">最多播放</option>
+<option value="pubdate">最新发布</option>
+<option value="stow">最多收藏</option>
+</select>
+<button class="button primary small" id="musicBiliSearchBtn" type="button">搜索</button>
+<button class="button subtle small" hidden="" id="musicBiliSearchClear" type="button">清空结果</button>
+</div>
+<p class="muted music-bili-search-status" hidden="" id="musicBiliSearchStatus" role="status"></p>
+<div class="music-bili-results" hidden="" id="musicBiliSearchResults"></div>
+<div class="music-bili-pager" hidden="" id="musicBiliSearchPager">
+<button class="button secondary small" id="musicBiliSearchMore" type="button">加载下一页</button>
+</div>
+</div>
+<div class="music-add-box" hidden="" id="musicLinkBox">
+<textarea id="musicLinkInput" placeholder="粘贴 B 站（含 BV 号 / 分 P）、网易云单曲或歌单/专辑链接、小宇宙单集链接，每行一个，自动下载转为本地 FLAC 加入当前歌单" spellcheck="false"></textarea>
+<div class="music-toolbar">
+<button class="button primary small" id="addMusicLinks" type="button">加入当前歌单并无损下载</button>
+</div>
+<p aria-live="polite" class="submission-status" hidden="" id="musicAddStatus" role="status"></p>
+</div>
+</div>
+<div class="task-card music-foobar-card" hidden="" id="musicFoobarCard">
+<div class="music-foobar-head">
+<div class="music-foobar-title-wrap">
+<h4>音频工作台 · 智能均衡 &amp; Foobar 频谱</h4>
+<span class="music-dsp-info" id="musicDspInfo">FLAC 无损 · -- dBFS · 智能均衡已开启</span>
+</div>
+<div class="music-foobar-head-actions">
+<div aria-label="视觉展示模式" class="music-viz-tabs" role="tablist">
+<button class="music-viz-tab active" data-viz="spectrum" type="button">频谱</button>
+<button class="music-viz-tab" data-viz="oscilloscope" type="button">示波</button>
+<button class="music-viz-tab" data-viz="mirror" type="button">声浪</button>
+<button class="music-viz-tab" data-viz="vu" type="button">VU 电平</button>
+</div>
+<button class="button subtle small" id="closeMusicWorkbench" type="button">收起</button>
+</div>
+</div>
+<div class="music-workbench-body" id="musicWorkbenchBody">
+<div class="music-viz-stage">
+<canvas class="music-viz-canvas" height="104" id="musicVisualizerCanvas" width="640"></canvas>
+</div>
+<div class="music-dsp-deck">
+<div class="music-dsp-bar">
+<label class="switch" title="自动测算整曲响度并保持全程恒定音量"><input checked="" id="musicDspAutoLevel" type="checkbox"/><span>恒定响度均衡</span><strong class="music-agc-badge" id="musicDspAgcVal">0.0 dB</strong></label>
+<label class="music-dsp-field"><span>音效预设</span>
+<select id="musicDspPreset">
+<option value="flat">直通原声 (Flat)</option>
+<option value="bass">重低音 (Bass Boost)</option>
+<option value="vocal">人声清澈 (播客/人声)</option>
+<option value="rock">摇滚现场 (Rock)</option>
+<option value="electronic">电子舞曲 (Electronic)</option>
+<option value="classical">古典交响 (Classical)</option>
+<option value="night">深夜轻听 (Late Night)</option>
+<option value="custom">自定义曲线</option>
+</select>
+</label>
+<label class="switch"><input id="musicDspBypass" type="checkbox"/><span>DSP 直通</span></label>
+<label class="switch"><input checked="" id="musicDspLimiter" type="checkbox"/><span>防爆音限幅</span></label>
+<button class="button subtle small" id="musicDspReset" type="button">归零</button>
+</div>
+<div class="music-eq-grid" id="musicEqBands"></div>
+<div class="music-dsp-knobs">
+<label class="music-knob"><span>前置增益</span><input id="musicDspPreamp" max="12" min="-12" step="0.5" type="range" value="0"/><strong id="musicDspPreampVal">0 dB</strong></label>
+<label class="music-knob"><span>空间混响</span><input id="musicDspReverb" max="60" min="0" step="1" type="range" value="0"/><strong id="musicDspReverbVal">0%</strong></label>
+<label class="music-knob"><span>声道平衡</span><input id="musicDspBalance" max="100" min="-100" step="2" type="range" value="0"/><strong id="musicDspBalanceVal">居中</strong></label>
+</div>
+</div>
+</div>
+</div>
+<div class="music-batch-bar" hidden="" id="musicBatchBar">
+<label class="check"><input id="musicSelectAllTracks" type="checkbox"/><span>全选</span></label>
+<span class="muted" id="musicSelectedCount">已选 0 首</span>
+<div class="music-batch-actions">
+<select aria-label="批量加入歌单" id="musicBatchTargetPlaylist"><option value="">批量放入歌单…</option></select>
+<button class="button secondary small" hidden="" id="musicBatchRemoveFromPlaylist" type="button">移出当前歌单</button>
+<button class="button danger small" id="musicBatchDeleteTracks" type="button">彻底移除</button>
+<button class="button subtle small" id="musicClearSelection" type="button">取消选择</button>
+</div>
+</div>
+<div class="music-track-list" id="musicTrackList"></div>
+</div>
+</div>
+<div class="music-playlist-popover" hidden="" id="musicPlaylistPopover" role="dialog" aria-label="选择所属歌单">
+<div class="music-popover-head">添加到歌单</div>
+<div class="music-popover-list" id="musicPopoverPlaylistList"></div>
+<div class="music-popover-create">
+<input id="musicPopoverNewName" maxlength="60" placeholder="新建歌单并放入…" type="text"/>
+<button class="button primary small" id="musicPopoverCreateBtn" type="button">创建</button>
+</div>
+</div>
+</section>
+<section class="panel" id="archive">
+<div class="task-card">
+<div class="archive-head-bar">
+<div>
+<h4>知识归档与阅读库</h4>
+<p class="muted">基于已完成任务自动索引，支持原文全文检索、内置阅读交互式 HTML 文章、收藏打标签与多篇专题综述。</p>
+</div>
+<div class="archive-stats" id="archiveStats"></div>
+</div>
+<div class="archive-toolbar">
+<input id="archiveSearch" placeholder="全文搜索标题、博主、标签或逐字稿正文…" type="search"/>
+<select aria-label="按博主筛选" id="archiveAuthorFilter"><option value="">全部博主 / 来源</option></select>
+<select aria-label="按标签筛选" id="archiveTagFilter"><option value="">全部标签</option></select>
+<label class="check"><input id="archiveStarredOnly" type="checkbox"/> 仅看收藏 ★</label>
+<button class="button secondary small" id="archiveRefreshBtn" type="button">刷新索引</button>
+</div>
+<div class="archive-synth-bar" hidden="" id="archiveSynthBar">
+<span id="archiveSynthCount">已选 0 篇原文</span>
+<input id="archiveSynthTitle" placeholder="专题综述标题（可选）" type="text"/>
+<select aria-label="专题综述模板" id="archiveSynthTemplate"></select>
+<button class="button accent small" id="archiveSynthRunBtn" type="button">合并生成专题综述</button>
+<button class="button subtle small" id="archiveSynthClearBtn" type="button">清空选择</button>
+</div>
+<div class="archive-list" id="archiveList">
+<div class="archive-empty">点击「知识归档」自动加载已完成文档…</div>
+</div>
+</div>
+</section>
+<section class="panel" id="settings">
+<div class="settings-head settings-toolbar" id="settingsToolbar"><div aria-label="设置分类" class="settings-tabs" role="tablist"><button aria-controls="settings-general" aria-selected="true" class="settings-tab" data-settings-tab="general" id="tab-general" role="tab" tabindex="0" type="button">常用设置</button><button aria-controls="settings-ai" aria-selected="false" class="settings-tab" data-settings-tab="ai" id="tab-ai" role="tab" tabindex="-1" type="button">AI 与账号</button><button aria-controls="settings-feishu" aria-selected="false" class="settings-tab" data-settings-tab="feishu" id="tab-feishu" role="tab" tabindex="-1" type="button">飞书</button><button aria-controls="settings-advanced" aria-selected="false" class="settings-tab" data-settings-tab="advanced" id="tab-advanced" role="tab" tabindex="-1" type="button">高级与诊断</button></div><p aria-live="polite" class="draft-status" id="settingsDirty" role="status">已保存</p><button class="button primary" id="saveSettings">保存</button></div><div aria-live="polite" class="settings-feedback" hidden="" id="settingsFeedback" role="status"></div>
+<div class="settings-layout grouped-settings">
+<section aria-labelledby="tab-general" class="settings-group" id="settings-general" role="tabpanel"><div class="task-card">
+<h4>输出目录</h4>
+<div class="path-row">
+<input id="outputDir" spellcheck="false"/>
+<button class="button secondary" id="chooseOutput">选择</button>
+</div>
+</div><div class="task-card"><h4>视频保存</h4>
+<div class="setting-row two"><label for="videoFormat">保存格式</label><select id="videoFormat"><option value="mp4">MP4（H.264 / AAC）</option><option value="mkv">MKV</option><option value="webm">WebM</option></select></div>
+<div class="setting-row two"><label for="videoResolution">最高分辨率</label><select id="videoResolution"><option value="0">保持源分辨率</option><option value="480">480p</option><option value="720">720p</option><option value="1080">1080p</option><option value="1440">1440p</option><option value="2160">2160p（4K）</option></select></div>
+<div class="setting-row two"><label for="videoFps">最高帧率</label><select id="videoFps"><option value="0">保持源帧率</option><option value="24">24 fps</option><option value="25">25 fps</option><option value="30">30 fps</option><option value="50">50 fps</option><option value="60">60 fps</option></select></div>
+<div class="setting-row"><label for="videoBitrateMbps">目标视频码率</label><input id="videoBitrateMbps" type="number" min="0" max="100" step="0.1" value="0"/><span>Mbps</span></div>
+<p class="muted">码率 0 为自动；分辨率和帧率仅降低，不放大或补帧。必要时转码，音频 MP3 不受影响。</p></div><div class="task-card"><h4>并发与提醒</h4><div class="setting-row">
+<label for="downloadConcurrency">同时下载</label>
+<input id="downloadConcurrency" max="4" min="1" step="1" type="number" value="2"/>
+<span>个</span>
+</div><label class="switch"><input id="notifyOnComplete" type="checkbox"/><span>完成时托盘轻提示（无弹窗）</span></label><label class="switch"><input checked="" id="minimizeToTrayOnClose" type="checkbox"/><span>关闭窗口时最小化到托盘继续后台运行</span></label><label class="switch" title="在微信、浏览器、B站等任何地方 Ctrl+C 复制链接时，右下角滑出 4 秒极轻量浮条，不抢焦点，一键静默入队"><input checked="" id="clipboardCaptureEnabled" type="checkbox"/><span>全局剪贴板无感捕获（复制链接右下角滑出 4 秒浮条）</span></label><div class="setting-row"><label for="clipboardToastSeconds">浮条停留时长</label><input id="clipboardToastSeconds" max="15" min="3" step="1" type="number" value="4"/><span>秒（鼠标悬停自动暂停倒计时，支持 Alt+1/2 快捷入队）</span></div><div class="action-row"><button class="button secondary small" id="testClipboardToastBtn" type="button">预览剪贴板浮条</button><button class="button secondary small" id="enableFullQuietMode" type="button">一键开启全程后台无打扰</button><button class="button subtle small" id="openOnboardingWizard" type="button">打开新手引导向导</button></div><details class="inline-help"><summary>说明</summary><p class="pipeline-note">下载可并行；网页转写和网页 AI 采用离屏真实窗口后台运行，绝不弹窗或抢占焦点，且保持完整网页渲染与登录态稳定。关闭主窗口后会缩至右下角托盘继续运行，彻底退出请右键托盘图标。</p></details></div></section><section aria-labelledby="tab-ai" class="settings-group" hidden="" id="settings-ai" role="tabpanel"><div class="task-card wide">
+<h4>AI 文章生成</h4>
+<div class="setting-row two">
+<label for="aiProvider">生成方式</label>
+<select id="aiProvider">
+<option value="deepseek">DeepSeek 网页</option>
+<option value="api">通用 API</option>
+<option value="gemini">Gemini 网页（可选模型与思考模式）</option>
+</select>
+</div>
+<div class="setting-row two">
+<label for="deepSeekThinkingMode">DeepSeek 模式</label>
+<select id="deepSeekThinkingMode">
+<option value="quick">快速</option>
+<option value="deep">深度思考</option>
+</select>
+</div>
+<div id="geminiSettings" style="display:none">
+<div id="geminiBrowserSettings">
+<div class="setting-row two">
+<label for="geminiBrowser">Gemini 浏览器</label>
+<select id="geminiBrowser">
+<option value="chrome">Chrome</option>
+<option value="edge-dev">Edge Dev</option>
+</select>
+</div>
+</div>
+<div class="setting-row two">
+<label for="geminiModel">Gemini 模型</label>
+<select id="geminiModel">
+<optgroup label="Gemini 4">
+<option value="gemini-4-carbon">Gemini 4 Carbon</option>
+<option value="gemini-4-neon">Gemini 4 Neon</option>
+<option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
+<option value="gemini-4-argon">Gemini 4 Argon</option>
+</optgroup>
+<optgroup label="Gemini 3">
+<option value="gemini-3.8-flash" selected="">Gemini 3.8 Flash</option>
+<option value="gemini-3.6-flash">Gemini 3.6 Flash</option>
+<option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+<option value="gemini-3.1-pro-preview">Gemini 3.1 Pro（预览）</option>
+<option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite</option>
+</optgroup>
+</select>
+</div>
+<div class="setting-row two"><label for="geminiThinkingLevel">思考模式</label><select id="geminiThinkingLevel"><option value="minimal">Minimal · 几乎不思考</option><option value="low">Low · 低</option><option value="medium">Medium · 中</option><option value="high" selected="">High · 高</option></select></div>
+<p class="muted" id="geminiModelHint">在 AI Studio 网页选择官方模型，并按所选思考档位设置后核验再提交。未设置模型的旧配置仍使用 Gemini 3.8 Flash。部分模型不支持 Minimal。</p>
+<p id="geminiHint" style="display:none">首次使用：登录后关闭窗口。</p>
+</div>
+<div class="api-settings" id="apiSettings">
+<div class="setting-row">
+<label for="apiAiConcurrency">API AI 并发</label>
+<input id="apiAiConcurrency" max="3" min="1" step="1" type="number" value="1"/>
+<span>个</span>
+</div>
+<label for="aiApiBaseUrl">API Base URL</label>
+<input id="aiApiBaseUrl" placeholder="https://api.openai.com/v1 或 http://localhost:11434/v1" spellcheck="false"/>
+<label for="aiApiKey">API Key</label>
+<input id="aiApiKey" placeholder="本地模型可留空" spellcheck="false" type="password"/>
+<label for="aiApiModel">模型名</label>
+<input id="aiApiModel" placeholder="gpt-4.1 / deepseek-chat / qwen-plus" spellcheck="false"/>
+</div>
+<div class="v80-template-strip">
+<label for="settingsPromptTemplate">提示词模板库</label>
+<select id="settingsPromptTemplate"></select>
+<button class="button secondary small" id="applyPromptTemplateBtn" type="button">载入到编辑器</button>
+<input id="customTemplateNameInput" placeholder="输入名称另存为自定义模板…" style="max-width:190px" type="text"/>
+<button class="button primary small" id="saveCustomTemplateBtn" type="button">另存模板</button>
+<button class="button subtle small" hidden="" id="deleteCustomTemplateBtn" type="button">删除模板</button>
+<p class="v80-template-hint" id="settingsPromptTemplateDesc">支持一键切换深度长文、Vibe Learning 交互学习页、研报摘要、1 分钟速览卡片，也可按博主独立绑定。</p>
+</div>
+<div class="prompt-head">
+<label class="prompt-label" for="aiSummaryPrompt">文章提示词</label>
+<button class="button subtle small" id="resetAiPrompt" type="button">恢复默认</button>
+</div>
+<textarea class="prompt-editor" id="aiSummaryPrompt" placeholder="输入文章生成要求"></textarea>
+<div class="prompt-head"><label class="prompt-label" for="videoAnalysisPrompt">视频分析提示词 · Gemini</label><button class="button subtle small" id="resetVideoPrompt" type="button">恢复默认</button></div><textarea class="prompt-editor" id="videoAnalysisPrompt" placeholder="输入画面、声音、时间点等视频分析要求"></textarea><p class="muted">仅用于直接视频分析，不改变文章提示词。上传完整视频，跳过千问；超出网页限制时保留视频并提示原因。</p>
+</div><div class="task-card">
+<h4>账号登录</h4>
+<div class="action-row">
+<button class="button primary" id="openLogin">打开千问登录</button>
+<button class="button accent" id="openGeminiLogin">打开 Gemini 登录</button>
+<button class="button accent" id="openDeepSeekLogin">打开 DeepSeek 登录</button>
+<button class="button secondary" id="markLoginDone">我已完成登录</button>
+</div>
+<details class="inline-help"><summary>登录说明</summary><p class="muted">首次使用或登录失效时打开。登录完成后关闭登录窗口，再开始任务。</p><p>切换 Gemini 浏览器后，先保存设置，再完成登录。</p></details></div></section><section aria-labelledby="tab-feishu" class="settings-group" hidden="" id="settings-feishu" role="tabpanel"><div class="task-card" id="feishuPanel">
+<h4>飞书机器人</h4>
+<p class="muted" id="feishuBotName">读取本机 lark-cli 机器人</p>
+<p id="feishuStatus" role="status">等待连接</p>
+<label class="check"><input checked="" id="feishuEnabled" type="checkbox"/> 启动软件时自动监听飞书</label>
+<div class="setting-row">
+<label for="feishuProgressIntervalSeconds">进度同步间隔</label>
+<input id="feishuProgressIntervalSeconds" max="2147483" min="5" required="" step="1" type="number" value="5"/>
+<span>秒</span>
+</div>
+<p class="pipeline-note">最少 5 秒，保存后生效。</p>
+<p class="pipeline-note" id="feishuIntervalStatus" role="status">当前生效：每 5 秒同步进度。</p>
+<div class="action-row">
+<button class="button primary" id="startFeishu">连接 / 重试</button>
+<button class="button secondary" id="stopFeishu">停止接收链接</button>
+</div>
+<p class="muted" id="feishuError" role="alert"></p>
+<details class="inline-help"><summary>使用说明</summary><p class="pipeline-note">私聊控制命令：<strong>全部停止</strong>（停止所有任务）；<strong>重试上一个任务</strong>（继续最近失败任务的未完成部分）。</p><p class="pipeline-note">私聊发送一个或多个视频／播客链接 → 自动下载、转写和 AI 总结。按设置的间隔同步进度，原文 / 导读 / 完整 HTML 完成即回传，不等全部任务结束。请保持本软件和电脑运行。</p><p class="pipeline-note">停止接收不取消任务；关闭软件保留任务记录。AI 中断任务需手动重试。</p><p class="pipeline-note" id="feishuOwner">默认仅接收当前 CLI 登录账号的私聊。</p></details></div><details class="feishu-help"><summary>飞书指令与数字任务编号</summary><p>帮助 · 示例指令 · 任务列表 · 查看进度 · 停止任务 编号 · 重试任务 编号 · 获取结果 编号 · 全部停止 · 重试上一个任务。编号为 1–999999，最多六位；在任务卡片或飞书任务列表中查看。仅本人私聊命令可执行。</p></details></section><section aria-labelledby="tab-advanced" class="settings-group" hidden="" id="settings-advanced" role="tabpanel"><div class="task-card">
+<h4>等待与后台运行</h4>
+<div class="setting-row">
+<label for="uploadWait">上传确认后等待</label>
+<input id="uploadWait" min="0" step="5" type="number"/>
+<span>秒</span>
+</div>
+<div class="setting-row">
+<label for="exportWait">可导出后等待</label>
+<input id="exportWait" min="0" step="5" type="number"/>
+<span>秒</span>
+</div>
+<label class="switch"><input id="headless" type="checkbox"/><span title="千问转写全程使用离屏真窗口后台执行，不弹窗不抢焦点且保留完整上传与导出稳定性">全程静默转写（离屏无弹窗）</span></label>
+<label class="switch"><input id="deepSeekHeadless" type="checkbox"/><span title="Gemini / DeepSeek 使用离屏真实浏览器内核后台执行，全程不弹窗不抢焦点">后台静默运行网页 AI（离屏无弹窗）</span></label>
+<div class="setting-row two">
+<label for="transcribeAudioProfile">音频转写码率档位</label>
+<select id="transcribeAudioProfile">
+<option value="speech">语音转写优化（64kbps 单声道，体积小 4 倍防卡顿）</option>
+<option value="original">原始高码率 MP3（适合收藏高音质音频）</option>
+</select>
+</div>
+<div class="setting-row two">
+<label for="transcribeEngine">语音转写引擎</label>
+<select id="transcribeEngine">
+<option value="qianwen">千问网页转写（默认）</option>
+<option value="auto">千问优先 + 本地 faster-whisper 自动兜底</option>
+<option value="whisper">纯本地 faster-whisper（零上传、无体积限制）</option>
+</select>
+</div>
+<div class="setting-row two">
+<label for="whisperModel">本地 Whisper 模型</label>
+<select id="whisperModel">
+<option value="tiny">tiny（极快）</option>
+<option value="base">base（轻量）</option>
+<option value="small" selected="">small（速度与精度均衡）</option>
+<option value="medium">medium（高精度）</option>
+<option value="large-v3-turbo">large-v3-turbo（旗舰推荐）</option>
+<option value="large-v3">large-v3（最高精度）</option>
+</select>
+</div>
+<div class="setting-row two">
+<label for="whisperDevice">Whisper 计算设备</label>
+<select id="whisperDevice">
+<option value="auto" selected="">自动检测（有 NVIDIA GPU 优先 CUDA）</option>
+<option value="cuda">CUDA GPU</option>
+<option value="cpu">CPU</option>
+</select>
+</div>
+<div class="action-row"><button class="button secondary small" id="probeWhisperBtn" type="button">检测本地 Whisper 环境</button><button class="button secondary" id="resetRuntime" type="button">重置运行环境</button></div>
+<p class="v80-status-note" id="whisperProbeStatus"></p>
+<details class="inline-help"><summary>并发说明</summary><p class="pipeline-note">下载默认 2（可选 1–4）；网页转写 1、网页 AI 1 固定独占浏览器会话。不同阶段可并行，同一阶段排队，避免共享聊天内容。设置用于新提交任务。</p></details></div><div class="task-card">
+<h4>健康检查与工具更新</h4>
+<div class="health-list" id="healthList">尚未运行健康检查。</div>
+<div class="action-row">
+<button class="button secondary" id="runHealthCheckSettings" type="button">检查环境</button>
+<button class="button primary" id="updateYtDlpBtn" type="button">一键更新 yt-dlp</button>
+</div>
+<p class="v80-status-note" id="ytDlpUpdateStatus"></p>
+<details class="inline-help"><summary>更多诊断</summary><button class="button secondary" id="runHealthCheck">重新检查</button><button class="button secondary" id="copyDiagnostics">导出诊断</button></details><p hidden="" id="diagnosticsResult" role="status"></p><button class="button secondary" hidden="" id="openDiagnostics" type="button">打开诊断包</button></div></section></div>
+</section>
+</div>
+<details class="activity-details" id="activityDetails"><summary>任务详情</summary><aside class="activity">
+<div class="activity-head">
+<div>
+<p>当前阶段</p>
+<h3 id="stageText">准备中</h3>
+</div>
+</div>
+<div class="mini-panel">
+<span>任务状态</span>
+<strong id="taskStatusText">空闲</strong>
+</div>
+<div class="mini-panel">
+<span>最近结果</span>
+<strong id="lastOutputText">等待产物</strong>
+</div>
+<button class="button secondary full" id="retryAiFromCurrent">只重试 AI 总结</button>
+<button class="button secondary full" id="retryExportFromCurrent">只重试导出</button>
+<button aria-label="停止首个排队或运行的任务" class="button danger" hidden="" id="stopTask">停止当前任务</button></aside></details></div>
+</main>
+</div>
+<dialog aria-describedby="leaveSettingsHint" aria-labelledby="leaveSettingsTitle" id="leaveSettingsDialog"><h3 id="leaveSettingsTitle">设置有未保存修改</h3><p id="leaveSettingsHint">保存后离开，或保留草稿稍后再保存。不会自动丢弃修改。</p><p hidden="" id="leaveError" role="alert"></p><div class="dialog-actions"><button class="button primary" id="leaveSave" type="button">保存并离开</button><button class="button secondary" id="leaveKeep" type="button">保留修改并离开</button><button autofocus="" class="button subtle" id="leaveStay" type="button">继续编辑</button></div></dialog><dialog aria-labelledby="taskActionTitle" aria-describedby="taskActionHint" id="taskActionDialog"><h3 id="taskActionTitle"></h3><p class="task-action-subject" id="taskActionSubject"></p><p id="taskActionHint"></p><p class="task-action-error" hidden="" id="taskActionError" role="alert"></p><div class="dialog-actions"><button class="button secondary" id="taskActionCancel" type="button">取消</button><button class="button primary" id="taskActionConfirm" type="button">确认</button></div></dialog><dialog aria-labelledby="monitorRemoveTitle" aria-describedby="monitorRemoveHint" id="monitorRemoveDialog"><h3 id="monitorRemoveTitle">确认移除监控博主？</h3><p class="task-action-subject" id="monitorRemoveSubject"></p><p id="monitorRemoveHint">仅停止对该博主的自动监控并从列表移除。已创建的任务记录和本地下载文件全部保留，不会删除磁盘文件。</p><div class="dialog-actions"><button class="button secondary" id="monitorRemoveCancel" type="button">取消</button><button class="button danger" id="monitorRemoveConfirm" type="button">确认移除</button></div></dialog><dialog aria-labelledby="biliLoginTitle" id="biliLoginDialog"><h3 id="biliLoginTitle">扫码登录 B 站</h3><p class="muted" id="biliLoginHint">使用手机 B 站 App 扫码登录，解锁更全的搜歌结果与高音质音频流。</p><div class="bili-qr-box"><canvas height="200" id="biliQrCanvas" width="200"></canvas></div><p class="bili-qr-status" id="biliQrStatus" role="status">正在获取二维码…</p><div class="dialog-actions"><button class="button secondary" id="biliQrRefresh" type="button">刷新二维码</button><button class="button subtle" id="biliLoginClose" type="button">关闭</button></div></dialog><dialog aria-labelledby="musicPlaylistDialogTitle" id="musicPlaylistDialog"><h3 id="musicPlaylistDialogTitle">新建歌单</h3><input id="musicPlaylistNameInput" maxlength="60" placeholder="输入歌单名称，如：游戏原声、深夜轻听" type="text"/><p class="task-action-error" hidden="" id="musicPlaylistDialogError" role="alert"></p><div class="dialog-actions"><button class="button secondary" id="musicPlaylistDialogCancel" type="button">取消</button><button class="button primary" id="musicPlaylistDialogConfirm" type="button">确认</button></div></dialog><dialog aria-labelledby="musicPlaylistDeleteTitle" id="musicPlaylistDeleteDialog"><h3 id="musicPlaylistDeleteTitle">删除歌单？</h3><p class="task-action-subject" id="musicPlaylistDeleteSubject"></p><p class="muted">仅删除该歌单分类，「全部歌曲」与本机已下载的 FLAC 音频文件均会完整保留。</p><div class="dialog-actions"><button class="button secondary" id="musicPlaylistDeleteCancel" type="button">取消</button><button class="button danger" id="musicPlaylistDeleteConfirm" type="button">删除歌单</button></div></dialog><dialog aria-labelledby="onboardingTitle" class="onboarding-dialog" id="onboardingDialog">
+<div class="onboarding-head">
+<div>
+<h3 id="onboardingTitle">欢迎使用 Lumi 助手 · 4 步轻松上手</h3>
+<p class="muted">跟着下面 4 步走一遍，几分钟就能把下载、转写、AI 深度文章、博主监控和无损音乐全部配齐。</p>
+</div>
+<button class="button subtle small" id="onboardingSkipAll" type="button">暂跳过</button>
+</div>
+<div aria-label="引导步骤" class="onboarding-steps" id="onboardingStepBar">
+<button class="onboarding-step-pill active" data-step="1" type="button">1 环境体检</button>
+<button class="onboarding-step-pill" data-step="2" type="button">2 保存与 AI</button>
+<button class="onboarding-step-pill" data-step="3" type="button">3 千问登录</button>
+<button class="onboarding-step-pill" data-step="4" type="button">4 开始使用</button>
+</div>
+<div class="onboarding-body">
+<div class="onboarding-pane" data-step-pane="1">
+<h4>第 1 步：检查电脑运行环境</h4>
+<p class="muted">先帮你看一眼必备工具是否齐备（如果有红色项，请先双击文件夹里的 <strong>1_首次使用点我_一键安装环境.bat</strong> 自动装好，再点下方「重新体检」）。</p>
+<div class="health-list onboarding-health-list" id="onboardingHealthList">正在检查本机环境…</div>
+<div class="action-row">
+<button class="button secondary small" id="onboardingRecheckEnv" type="button">重新体检</button>
+<span class="muted" id="onboardingHealthSummary"></span>
+</div>
+</div>
+<div class="onboarding-pane" data-step-pane="2" hidden="">
+<h4>第 2 步：选保存位置 &amp; AI 文章引擎</h4>
+<div class="onboarding-field-group">
+<label for="onboardingOutputDir">文件与无损音乐保存目录</label>
+<div class="path-row">
+<input id="onboardingOutputDir" placeholder="选择一个你方便找文件的文件夹" spellcheck="false" type="text"/>
+<button class="button secondary small" id="onboardingChooseDir" type="button">选择文件夹</button>
+</div>
+</div>
+<div class="onboarding-field-group">
+<label>选择生成 AI 深度文章的方式（随时可在设置里切换）</label>
+<div class="onboarding-provider-grid" id="onboardingProviderGrid">
+<button class="onboarding-provider-card" data-provider="api" type="button">
+<strong>通用 API（推荐新手）</strong>
+<span>填 Key 即用，最稳定、免浏览器登录，兼容 DeepSeek / OpenAI / 硅基流动 / 本地 Ollama</span>
+</button>
+<button class="onboarding-provider-card" data-provider="gemini" type="button">
+<strong>Gemini 网页版（免费强模型）</strong>
+<span>支持官方 Gemini 4 / 3.8 系列模型与视频分析，登录一次 Google 账号即可</span>
+</button>
+<button class="onboarding-provider-card" data-provider="deepseek" type="button">
+<strong>DeepSeek 网页版（国内直连）</strong>
+<span>无需梯子，登录一次 DeepSeek 网页账号即可免费生成长文</span>
+</button>
+</div>
+</div>
+<div class="onboarding-provider-detail" hidden="" id="onboardingApiBox">
+<input id="onboardingApiBaseUrl" placeholder="API Base URL，例如：https://api.deepseek.com/v1" spellcheck="false" type="text"/>
+<input id="onboardingApiKey" placeholder="API Key（sk-...，本地模型可留空）" spellcheck="false" type="password"/>
+<input id="onboardingApiModel" placeholder="模型名，例如：deepseek-chat / gpt-4.1" spellcheck="false" type="text"/>
+</div>
+<div class="onboarding-provider-detail" hidden="" id="onboardingWebLoginBox">
+<p class="muted" id="onboardingWebLoginTip">点击下方按钮会弹出浏览器登录窗口，登录完成后直接关掉浏览器窗口即可。</p>
+<div class="action-row">
+<button class="button primary small" id="onboardingOpenAiLogin" type="button">打开登录窗口</button>
+</div>
+</div>
+</div>
+<div class="onboarding-pane" data-step-pane="3" hidden="">
+<h4>第 3 步：登录千问账号（用于音视频自动转文字）</h4>
+<p class="muted">Lumi 借助千问网页把 B 站、YouTube、小宇宙的音视频精准转成文字原文。登录一次后会自动记住登录态，以后都在后台静默完成。</p>
+<ol class="onboarding-checklist">
+<li>点击下方「<strong>打开千问登录窗口</strong>」按钮；</li>
+<li>在弹出的 Chrome 窗口里用微信/手机号扫码登录千问；</li>
+<li>看到千问页面登录成功后，直接<strong>关闭那个 Chrome 窗口</strong>，再回来点「下一步」。</li>
+</ol>
+<div class="action-row">
+<button class="button primary" id="onboardingOpenQianwen" type="button">打开千问登录窗口</button>
+<span class="muted">只用来下载视频或听无损音乐的话，可以直接跳过这一步。</span>
+</div>
+</div>
+<div class="onboarding-pane" data-step-pane="4" hidden="">
+<h4>第 4 步：一切准备就绪！</h4>
+<p class="muted">已为你默认开启「全程后台无打扰模式」：转写与 AI 均在离屏后台静默运行，不会弹窗抢焦点；关闭窗口会缩到右下角托盘继续工作。</p>
+<div class="onboarding-switches">
+<label class="switch"><input checked="" id="onboardingQuietAll" type="checkbox"/><span>全程离屏静默无弹窗运行（千问转写 + 网页 AI）</span></label>
+<label class="switch"><input checked="" id="onboardingTrayOnClose" type="checkbox"/><span>关闭主窗口时最小化到右下角托盘继续后台运行</span></label>
+</div>
+<div class="onboarding-finish-grid">
+<button class="button primary" data-finish-target="create" type="button">完成并新建第一个任务</button>
+<button class="button secondary" data-finish-target="monitor" type="button">完成并去逛热门博主推荐</button>
+<button class="button secondary" data-finish-target="music" type="button">完成并去无损音乐模式</button>
+</div>
+</div>
+</div>
+<div class="dialog-actions onboarding-footer">
+<button class="button secondary" hidden="" id="onboardingPrev" type="button">上一步</button>
+<span class="onboarding-step-indicator" id="onboardingStepText">第 1 / 4 步</span>
+<button class="button primary" id="onboardingNext" type="button">下一步</button>
+</div>
+</dialog><dialog aria-labelledby="neteaseCookieTitle" id="neteaseCookieDialog"><h3 id="neteaseCookieTitle">网易云账号 Cookie（可选）</h3><p class="muted">直接搜歌与免费曲目无需配置；如需解锁 VIP 或无损音质，可粘贴浏览器中的 <code>MUSIC_U</code> 值或完整 Cookie。</p><textarea id="neteaseCookieInput" placeholder="粘贴 MUSIC_U=... 或完整 Cookie 字符串" rows="3" spellcheck="false"></textarea><p class="task-action-error" hidden="" id="neteaseCookieError" role="alert"></p><div class="dialog-actions"><button class="button subtle" hidden="" id="neteaseCookieClear" type="button">清除配置</button><button class="button secondary" id="neteaseCookieCancel" type="button">取消</button><button class="button primary" id="neteaseCookieSave" type="button">保存</button></div></dialog><script src="../lib/task-view-policy.cjs"></script>
+<script src="../lib/feishu-progress-policy.cjs"></script>
+<script src="../lib/video-policy.cjs"></script>
+<div aria-atomic="true" aria-live="polite" class="settings-toast" hidden="" id="settingsToast" role="status"></div>
+<div aria-label="音频播放器" class="music-player-bar" hidden="" id="musicPlayerBar">
+<div class="music-player-now">
+<img alt="" class="music-player-cover" hidden="" id="musicPlayerCover" referrerpolicy="no-referrer"/>
+<div class="music-player-titles">
+<span class="music-player-title" id="musicPlayerTitle">未播放</span>
+<span class="music-player-sub" id="musicPlayerSub">FLAC 无损音频</span>
+</div>
+</div>
+<div class="music-player-center">
+<div class="music-player-controls">
+<button class="button subtle small" id="musicPrevBtn" type="button">上一曲</button>
+<button class="button primary small" id="musicPlayPauseBtn" type="button">播放</button>
+<button class="button subtle small" id="musicNextBtn" type="button">下一曲</button>
+<button class="button subtle small" id="musicLoopBtn" type="button">列表循环</button>
+</div>
+<div class="music-player-progress">
+<span id="musicCurrentTime">00:00</span>
+<input aria-label="播放进度" id="musicSeek" max="100" min="0" step="0.1" type="range" value="0"/>
+<span id="musicTotalTime">00:00</span>
+</div>
+</div>
+<div class="music-player-right">
+<button class="button subtle small music-dsp-shortcut" id="musicDspShortcut" title="打开音效与频谱工作台" type="button">音效</button>
+<select aria-label="播放倍速" id="musicSpeed">
+<option value="0.75">0.75x</option>
+<option selected="" value="1">1.0x</option>
+<option value="1.25">1.25x</option>
+<option value="1.5">1.5x</option>
+<option value="2">2.0x</option>
+</select>
+<button class="button subtle small" id="musicMuteBtn" type="button">静音</button>
+<input aria-label="音量" class="music-volume-slider" id="musicVolume" max="1" min="0" step="0.01" type="range" value="1"/>
+<span class="music-volume-text" id="musicVolumeText">100%</span>
+<button class="button subtle small" id="musicClosePlayer" title="停止并收起播放条" type="button">✕</button>
+</div>
+<audio crossorigin="anonymous" id="musicAudio" preload="metadata"></audio>
+</div>
+<dialog aria-labelledby="archiveReaderTitle" class="archive-reader-dialog" id="archiveReaderDialog">
+<div class="archive-reader-head">
+<h3 id="archiveReaderTitle">阅读文档</h3>
+<div class="archive-reader-tools">
+<button class="button primary small" id="archiveReaderModeHtml" type="button">深度文章 HTML</button>
+<button class="button subtle small" id="archiveReaderModeMd" type="button">原始逐字稿</button>
+<button class="button secondary small" id="archiveReaderOpenExternal" type="button">外部打开</button>
+<button class="button subtle small" id="archiveReaderClose" type="button">关闭</button>
+</div>
+</div>
+<div class="archive-reader-body">
+<iframe class="archive-reader-frame" id="archiveReaderFrame" sandbox="allow-scripts" title="内置文章阅读器"></iframe>
+<pre class="archive-reader-pre" hidden="" id="archiveReaderPre"></pre>
+</div>
+</dialog>
+<script src="../lib/settings-toast.cjs"></script>
+<script src="settings-ui.js"></script><script src="../lib/interaction-policy.cjs"></script><script src="task-list-view.js"></script><script src="renderer.js"></script><script src="qr-mini.js"></script><script src="music-dsp.js"></script><script src="music-ui.js"></script><script src="v80-features.js"></script><script src="interaction-ui.js"></script><script src="submission-recovery.js"></script><script src="task-actions.js"></script>
+</body>
+</html>
