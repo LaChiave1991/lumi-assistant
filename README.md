@@ -8,7 +8,7 @@
 
 ## 下载即用（Windows 纯净分享版）
 
-普通用户**无需编译源码**，前往 [Releases](https://github.com/LaChiave1991/lumi-assistant/releases) 下载 **`Lumi助手_V2.2_纯净分享版.zip`**（附 `.sha256` 校验文件）：
+普通用户**无需编译源码**，前往 [Releases](https://github.com/LaChiave1991/lumi-assistant/releases) 下载 **`LumiAssistant-V2.2-Windows-Clean.zip`**（附 `.sha256` 校验文件）：
 
 1. 将整个压缩包完整解压到一个固定目录（如 `D:\Lumi助手`），不要在压缩包预览窗口内直接双击运行。
 2. 双击 `1_首次使用点我_一键安装环境.bat`，自动检测并安装 `.NET 8 桌面运行时`、`Node.js 18+`、`Chrome`、`yt-dlp`、`FFmpeg` 与 `playwright-core`。
